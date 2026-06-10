@@ -1,0 +1,11 @@
+# Netlify configuration — Nabta Blooms (static site, no build step)
+[build]
+  publish = "."
+  command = ""
+
+# Pretty 404s — Netlify automatically serves /404.html for unknown paths,
+# but we set it explicitly for clarity.
+[[redirects]]
+  from = "/*"
+  to = "/404.html"
+  status = 404

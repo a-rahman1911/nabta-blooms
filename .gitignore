@@ -1,0 +1,14 @@
+# OS / editor junk
+.DS_Store
+Thumbs.db
+*.swp
+.vscode/
+.idea/
+
+# Local scratch — not part of the deployed site
+uploads/
+scraps/
+.thumbnail
+
+# Netlify local
+.netlify/
