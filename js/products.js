@@ -516,10 +516,22 @@ function renderProductChecklist(selector, products) {
   }
 }
 
+/* --- language switcher: carry the current product hash across languages -- */
+
+function syncLangSwitch() {
+  document.querySelectorAll('.nav-lang-switch').forEach(link => {
+    const base = (link.getAttribute('href') || '').split('#')[0];
+    link.setAttribute('href', base + window.location.hash);
+  });
+}
+
+window.addEventListener('hashchange', syncLangSwitch);
+
 /* --- boot ---------------------------------------------------------------- */
 
 document.addEventListener('DOMContentLoaded', () => {
   const products = window.NABTA_PRODUCTS;
+  syncLangSwitch();
 
   if (document.querySelector('[data-products="featured"]')) {
     renderProductCards('[data-products="featured"]', products.filter(p => p.featured));

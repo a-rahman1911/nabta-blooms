@@ -30,7 +30,7 @@ window.NABTA_PRODUCTS = [
     name: 'Sateen - 300 TC',
     line: 'Heritage',
     image: '../images/products/heritage_300_tc_sateen.png',
-    images: ['../images/products/heritage_300_tc_sateen.png', '../images/products/heritage-300/02.png', '../images/products/heritage-300/03.png', '../images/products/heritage-300/04.png'],
+    images: ['images/products/heritage_300_tc_sateen.png', 'images/products/heritage-300/02.png', 'images/products/heritage-300/03.png', 'images/products/heritage-300/04.png'],
     featured: true,
     description: 'Long-staple Egyptian cotton sheets with sateen weave at 300 TC — silky softness and refined sheen for an elegant hotel experience.',
     specs: [
@@ -46,7 +46,7 @@ window.NABTA_PRODUCTS = [
     name: 'Sateen - 600 TC',
     line: 'Heritage',
     image: '../images/products/heritage_600_tc_sateen.png',
-    images: ['../images/products/heritage_600_tc_sateen.png'],
+    images: ['images/products/heritage_600_tc_sateen.png', 'images/products/heritage-600/02.png', 'images/products/heritage-600/03.png', 'images/products/heritage-600/04.png'],
     featured: true,
     description: 'The premium tier of the Heritage Collection — long-staple Egyptian cotton at 600 TC with high-density sateen weave, delivering a silky touch and exceptional appearance stability.',
     specs: [
@@ -64,7 +64,7 @@ window.NABTA_PRODUCTS = [
     name: 'Sateen - 300 TC - Striped',
     line: 'Signature',
     image: '../images/products/signature_stripe_300_tc_sateen.png',
-    images: ['../images/products/signature_stripe_300_tc_sateen.png'],
+    images: ['images/products/signature_stripe_300_tc_sateen.png', 'images/products/sig-stripe-300/02.png', 'images/products/sig-stripe-300/03.png', 'images/products/sig-stripe-300/04.png'],
     featured: true,
     description: 'Striped sateen sheets at 300 TC — a classic hotel touch with a soft feel and distinctive look suited to modern hotels and resorts.',
     specs: [
@@ -80,7 +80,7 @@ window.NABTA_PRODUCTS = [
     name: 'Sateen - 400 TC',
     line: 'Signature',
     image: '../images/products/signature_400_tc_sateen.png',
-    images: ['../images/products/signature_400_tc_sateen.png'],
+    images: ['images/products/signature_400_tc_sateen.png', 'images/products/sig-400/02.png', 'images/products/sig-400/03.png', 'images/products/sig-400/04.png'],
     featured: true,
     description: '400 TC dense sateen weave with a luxurious soft touch — an excellent balance of comfort and durability for daily use.',
     specs: [
@@ -96,7 +96,7 @@ window.NABTA_PRODUCTS = [
     name: 'Sateen - 300 TC',
     line: 'Signature',
     image: '../images/products/signature_300_tc_sateen.png',
-    images: ['../images/products/signature_300_tc_sateen.png'],
+    images: ['images/products/signature_300_tc_sateen.png', 'images/products/sig-300/02.png', 'images/products/sig-300/03.png', 'images/products/sig-300/04.png'],
     featured: true,
     description: 'The classic option from Signature — 100% cotton sateen at 300 TC delivering a soft feel and an elegant look across guest rooms.',
     specs: [
@@ -112,7 +112,7 @@ window.NABTA_PRODUCTS = [
     name: 'Sateen - 233 TC',
     line: 'Signature',
     image: '../images/products/signature_233_tc_sateen.png',
-    images: ['../images/products/signature_233_tc_sateen.png'],
+    images: ['images/products/signature_233_tc_sateen.png', 'images/products/sig-233/02.png', 'images/products/sig-233/03.png', 'images/products/sig-233/04.png'],
     featured: true,
     description: '233 TC — a practical, economical option for heavy daily use, while preserving the softness of 100% natural cotton.',
     specs: [
@@ -128,7 +128,7 @@ window.NABTA_PRODUCTS = [
     name: 'Terry Towels - 600 GSM',
     line: 'Signature',
     image: '../images/products/signature_600_gsm_terry_towels.png',
-    images: ['../images/products/signature_600_gsm_terry_towels.png'],
+    images: ['images/products/sig-terry-600/01.png', 'images/products/sig-terry-600/02.png', 'images/products/sig-terry-600/03.png', 'images/products/sig-terry-600/04.png', 'images/products/sig-terry-600/05.png'],
     featured: true,
     description: '100% natural cotton terry towels at 600 GSM — high density, excellent absorbency, and durability that withstands repeated hotel washing. Available in several sizes for hotel bathrooms.',
     specs: [
@@ -310,42 +310,64 @@ function renderProductDetail() {
 
 /* --- product options (variants / towel sizes) --------------------------- */
 
+const CFG_ICONS = {
+  'fitted-sheet': '<svg viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="9" rx="3"/><path d="M3 12h18"/></svg>',
+  'flat-sheet':   '<svg viewBox="0 0 24 24"><path d="M4 9h16M4 13h16M6 9c0-2 1.5-3 6-3s6 1 6 3"/></svg>',
+  'duvet-cover':  '<svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="14" rx="2"/><path d="M4 16c2 0 2-1.5 4-1.5S10 16 12 16s2-1.5 4-1.5S18 16 20 16"/></svg>',
+  'sheet-set':    '<svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="6" rx="2"/><rect x="6" y="14" width="12" height="4" rx="2"/></svg>',
+  'full-set':     '<svg viewBox="0 0 24 24"><path d="M3 17v-4a3 3 0 013-3h12a3 3 0 013 3v4M3 17h18M3 17v2M21 17v2M6 10V8a2 2 0 012-2h8a2 2 0 012 2v2"/></svg>',
+  'towel':        '<svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 3v18M9 7h6"/></svg>'
+};
+const CFG_FLAG = '<span class="cfg-flag"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.6" fill="none"/><path d="M12 8v4m0 4h.01" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>For reference only — price on contact</span>';
+const CFG_CHECK = '<svg viewBox="0 0 24 24" fill="none"><path d="M5 12l5 5L20 7" stroke="#976c20" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+function cfgIcon(key) { return CFG_ICONS[key] || CFG_ICONS['full-set']; }
+
+function cfgChipHtml(name, note, iconKey) {
+  return `
+    <span class="cfg-chip">
+      <span class="cfg-chip-ico">${cfgIcon(iconKey)}</span>
+      <span>
+        <span class="cfg-chip-name">${escapeHtml(name)}</span>${note ? `<span class="cfg-chip-note"> · ${escapeHtml(note)}</span>` : ''}
+      </span>
+    </span>
+  `;
+}
+
 function renderProductOptions(product) {
   const container = document.querySelector('[data-product-options]');
   if (!container) return;
 
   if (product.variants && product.variants.length) {
     container.innerHTML = `
-      <div class="product-options is-info">
-        <div class="product-options-title">Configurations available for this product</div>
-        <div class="product-options-subtitle">For reference only — configuration and price are confirmed on contact</div>
-        <div class="product-options-grid">
-          ${product.variants.map(v => `
-            <div class="product-option is-info">
-              <span class="product-option-card">
-                <span class="product-option-name">${escapeHtml(v.name)}</span>
-                ${v.note ? `<span class="product-option-note">${escapeHtml(v.note)}</span>` : ''}
-              </span>
-            </div>
-          `).join('')}
+      <div class="product-options cfg-c">
+        <div class="cfg-head">
+          <div>
+            <p class="cfg-title">Configurations available for this product</p>
+            <p class="cfg-sub">Choose the configuration that suits your property</p>
+          </div>
+          ${CFG_FLAG}
         </div>
+        <div class="cfg-chips">
+          ${product.variants.map(v => cfgChipHtml(v.name, v.note, v.id)).join('')}
+        </div>
+        <div class="cfg-foot">${CFG_CHECK} All configurations available in multiple sizes and colors — confirmed on contact.</div>
       </div>
     `;
   } else if (product.towelSizes && product.towelSizes.length) {
     container.innerHTML = `
-      <div class="product-options is-info">
-        <div class="product-options-title">Available Sizes</div>
-        <div class="product-options-subtitle">For reference only — all sizes are 600 GSM; details confirmed on contact</div>
-        <div class="product-options-grid is-towels">
-          ${product.towelSizes.map(t => `
-            <div class="product-option is-info">
-              <span class="product-option-card">
-                <span class="product-option-name">${escapeHtml(t.name)}</span>
-                <span class="product-option-note">${escapeHtml(t.dims)} • ${escapeHtml(t.weight)}</span>
-              </span>
-            </div>
-          `).join('')}
+      <div class="product-options cfg-c">
+        <div class="cfg-head">
+          <div>
+            <p class="cfg-title">Available Sizes</p>
+            <p class="cfg-sub">All sizes are 600 GSM</p>
+          </div>
+          ${CFG_FLAG}
         </div>
+        <div class="cfg-chips">
+          ${product.towelSizes.map(t => cfgChipHtml(t.name, `${t.dims} · ${t.weight}`, 'towel')).join('')}
+        </div>
+        <div class="cfg-foot">${CFG_CHECK} Final details confirmed on contact.</div>
       </div>
     `;
   } else {
@@ -363,17 +385,17 @@ function renderProductGallery(product) {
   const images = (product.images && product.images.length) ? product.images : [product.image];
 
   root.innerHTML = `
-    <div class="product-gallery">
+    <div class="product-gallery ${images.length < 2 ? 'is-single' : ''}">
+      <div class="product-gallery-main" data-gallery-main>
+        ${images.map((src, i) => `
+          <img src="${src}" loading="${i === 0 ? 'eager' : 'lazy'}" alt="${escapeHtml(product.name)}" class="product-gallery-main-image ${i === 0 ? 'is-active' : ''}" data-index="${i}">
+        `).join('')}
+      </div>
       <div class="product-gallery-thumbs" data-gallery-thumbs>
         ${images.map((src, i) => `
           <button type="button" class="product-gallery-thumb ${i === 0 ? 'is-active' : ''}" data-index="${i}">
             <img src="${src}" loading="lazy" alt="${escapeHtml(product.name)} ${i + 1}">
           </button>
-        `).join('')}
-      </div>
-      <div class="product-gallery-main" data-gallery-main>
-        ${images.map((src, i) => `
-          <img src="${src}" loading="${i === 0 ? 'eager' : 'lazy'}" alt="${escapeHtml(product.name)}" class="product-gallery-main-image ${i === 0 ? 'is-active' : ''}" data-index="${i}">
         `).join('')}
       </div>
     </div>
@@ -494,10 +516,22 @@ function renderProductChecklist(selector, products) {
   }
 }
 
+/* --- language switcher: carry the current product hash across languages -- */
+
+function syncLangSwitch() {
+  document.querySelectorAll('.nav-lang-switch').forEach(link => {
+    const base = (link.getAttribute('href') || '').split('#')[0];
+    link.setAttribute('href', base + window.location.hash);
+  });
+}
+
+window.addEventListener('hashchange', syncLangSwitch);
+
 /* --- boot ---------------------------------------------------------------- */
 
 document.addEventListener('DOMContentLoaded', () => {
   const products = window.NABTA_PRODUCTS;
+  syncLangSwitch();
 
   if (document.querySelector('[data-products="featured"]')) {
     renderProductCards('[data-products="featured"]', products.filter(p => p.featured));
