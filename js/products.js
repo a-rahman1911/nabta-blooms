@@ -298,12 +298,11 @@ function renderProductDetail() {
     orderBtn.style.opacity = '1';
   }
 
-  // Related products: same line, exclude self, up to 3
+  // Related products: all others in the same line
   const relatedContainer = document.querySelector('[data-products="related"]');
   if (relatedContainer) {
     const related = window.NABTA_PRODUCTS
-      .filter(p => p.line === product.line && p.id !== product.id)
-      .slice(0, 3);
+      .filter(p => p.line === product.line && p.id !== product.id);
     renderProductCards('[data-products="related"]', related);
   }
 }
@@ -525,7 +524,13 @@ function syncLangSwitch() {
   });
 }
 
-window.addEventListener('hashchange', syncLangSwitch);
+window.addEventListener('hashchange', () => {
+  syncLangSwitch();
+  if (document.querySelector('[data-product-detail]')) {
+    renderProductDetail();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+});
 
 /* --- boot ---------------------------------------------------------------- */
 

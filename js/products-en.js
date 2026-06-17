@@ -30,7 +30,7 @@ window.NABTA_PRODUCTS = [
     name: 'Sateen - 300 TC',
     line: 'Heritage',
     image: '../images/products/heritage_300_tc_sateen.png',
-    images: ['images/products/heritage_300_tc_sateen.png', 'images/products/heritage-300/02.png', 'images/products/heritage-300/03.png', 'images/products/heritage-300/04.png'],
+    images: ['../images/products/heritage_300_tc_sateen.png', '../images/products/heritage-300/02.png', '../images/products/heritage-300/03.png', '../images/products/heritage-300/04.png'],
     featured: true,
     description: 'Long-staple Egyptian cotton sheets with sateen weave at 300 TC — silky softness and refined sheen for an elegant hotel experience.',
     specs: [
@@ -46,7 +46,7 @@ window.NABTA_PRODUCTS = [
     name: 'Sateen - 600 TC',
     line: 'Heritage',
     image: '../images/products/heritage_600_tc_sateen.png',
-    images: ['images/products/heritage_600_tc_sateen.png', 'images/products/heritage-600/02.png', 'images/products/heritage-600/03.png', 'images/products/heritage-600/04.png'],
+    images: ['../images/products/heritage_600_tc_sateen.png', '../images/products/heritage-600/02.png', '../images/products/heritage-600/03.png', '../images/products/heritage-600/04.png'],
     featured: true,
     description: 'The premium tier of the Heritage Collection — long-staple Egyptian cotton at 600 TC with high-density sateen weave, delivering a silky touch and exceptional appearance stability.',
     specs: [
@@ -64,7 +64,7 @@ window.NABTA_PRODUCTS = [
     name: 'Sateen - 300 TC - Striped',
     line: 'Signature',
     image: '../images/products/signature_stripe_300_tc_sateen.png',
-    images: ['images/products/signature_stripe_300_tc_sateen.png', 'images/products/sig-stripe-300/02.png', 'images/products/sig-stripe-300/03.png', 'images/products/sig-stripe-300/04.png'],
+    images: ['../images/products/signature_stripe_300_tc_sateen.png', '../images/products/sig-stripe-300/02.png', '../images/products/sig-stripe-300/03.png', '../images/products/sig-stripe-300/04.png'],
     featured: true,
     description: 'Striped sateen sheets at 300 TC — a classic hotel touch with a soft feel and distinctive look suited to modern hotels and resorts.',
     specs: [
@@ -80,7 +80,7 @@ window.NABTA_PRODUCTS = [
     name: 'Sateen - 400 TC',
     line: 'Signature',
     image: '../images/products/signature_400_tc_sateen.png',
-    images: ['images/products/signature_400_tc_sateen.png', 'images/products/sig-400/02.png', 'images/products/sig-400/03.png', 'images/products/sig-400/04.png'],
+    images: ['../images/products/signature_400_tc_sateen.png', '../images/products/sig-400/02.png', '../images/products/sig-400/03.png', '../images/products/sig-400/04.png'],
     featured: true,
     description: '400 TC dense sateen weave with a luxurious soft touch — an excellent balance of comfort and durability for daily use.',
     specs: [
@@ -96,7 +96,7 @@ window.NABTA_PRODUCTS = [
     name: 'Sateen - 300 TC',
     line: 'Signature',
     image: '../images/products/signature_300_tc_sateen.png',
-    images: ['images/products/signature_300_tc_sateen.png', 'images/products/sig-300/02.png', 'images/products/sig-300/03.png', 'images/products/sig-300/04.png'],
+    images: ['../images/products/signature_300_tc_sateen.png', '../images/products/sig-300/02.png', '../images/products/sig-300/03.png', '../images/products/sig-300/04.png'],
     featured: true,
     description: 'The classic option from Signature — 100% cotton sateen at 300 TC delivering a soft feel and an elegant look across guest rooms.',
     specs: [
@@ -112,7 +112,7 @@ window.NABTA_PRODUCTS = [
     name: 'Sateen - 233 TC',
     line: 'Signature',
     image: '../images/products/signature_233_tc_sateen.png',
-    images: ['images/products/signature_233_tc_sateen.png', 'images/products/sig-233/02.png', 'images/products/sig-233/03.png', 'images/products/sig-233/04.png'],
+    images: ['../images/products/signature_233_tc_sateen.png', '../images/products/sig-233/02.png', '../images/products/sig-233/03.png', '../images/products/sig-233/04.png'],
     featured: true,
     description: '233 TC — a practical, economical option for heavy daily use, while preserving the softness of 100% natural cotton.',
     specs: [
@@ -128,7 +128,7 @@ window.NABTA_PRODUCTS = [
     name: 'Terry Towels - 600 GSM',
     line: 'Signature',
     image: '../images/products/signature_600_gsm_terry_towels.png',
-    images: ['images/products/sig-terry-600/01.png', 'images/products/sig-terry-600/02.png', 'images/products/sig-terry-600/03.png', 'images/products/sig-terry-600/04.png', 'images/products/sig-terry-600/05.png'],
+    images: ['../images/products/sig-terry-600/01.png', '../images/products/sig-terry-600/02.png', '../images/products/sig-terry-600/03.png', '../images/products/sig-terry-600/04.png', '../images/products/sig-terry-600/05.png'],
     featured: true,
     description: '100% natural cotton terry towels at 600 GSM — high density, excellent absorbency, and durability that withstands repeated hotel washing. Available in several sizes for hotel bathrooms.',
     specs: [
@@ -298,12 +298,11 @@ function renderProductDetail() {
     orderBtn.style.opacity = '1';
   }
 
-  // Related products: same line, exclude self, up to 3
+  // Related products: all others in the same line
   const relatedContainer = document.querySelector('[data-products="related"]');
   if (relatedContainer) {
     const related = window.NABTA_PRODUCTS
-      .filter(p => p.line === product.line && p.id !== product.id)
-      .slice(0, 3);
+      .filter(p => p.line === product.line && p.id !== product.id);
     renderProductCards('[data-products="related"]', related);
   }
 }
@@ -525,7 +524,13 @@ function syncLangSwitch() {
   });
 }
 
-window.addEventListener('hashchange', syncLangSwitch);
+window.addEventListener('hashchange', () => {
+  syncLangSwitch();
+  if (document.querySelector('[data-product-detail]')) {
+    renderProductDetail();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+});
 
 /* --- boot ---------------------------------------------------------------- */
 
