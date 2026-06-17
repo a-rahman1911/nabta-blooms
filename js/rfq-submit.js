@@ -8,7 +8,7 @@
 (function () {
   function init() {
     var form = document.getElementById('email-form');
-    if (!form || form.getAttribute('data-netlify') !== 'true') return;
+    if (!form || !form.querySelector('input[name="form-name"]')) return;
 
     var wrap   = form.closest('.w-form') || form.parentElement;
     var doneEl = wrap.querySelector('.w-form-done');
@@ -52,10 +52,12 @@
         headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
         body: params.toString()
       }).then(function (res) {
-        if (!res.ok) throw new Error('status ' + res.status);
+        if (!res.ok) throw new Error('HTTP ' + res.status);
         form.style.display = 'none';
         if (doneEl) doneEl.style.display = 'block';
-      }).catch(function () {
+      }).catch(function (err) {
+        console.error('[RFQ] submission failed:', err,
+          '\nThis is expected unless the page is served from the live Netlify site.');
         if (failEl) failEl.style.display = 'block';
         if (btn) { btn.disabled = false; btn.style.opacity = '1'; }
       });
