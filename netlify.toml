@@ -2,6 +2,7 @@
 [build]
   publish = "."
   command = ""
+  functions = "netlify/functions"
 
 # Pretty 404s — Netlify automatically serves /404.html for unknown paths,
 # but we set it explicitly for clarity.

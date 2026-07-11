@@ -33,7 +33,7 @@ var WHATSAPP_NUMBER = "+201222109339";
     if (handoffBtn) {
       handoffBtn.addEventListener('click', function () {
         if (typeof fbq === 'function') {
-          var biz2 = ((form.querySelector('[name="business_name"]') || {}).value || '').trim();
+          var biz2 = ((form.querySelector('[name="biz_name"]') || {}).value || '').trim();
           fbq('track', 'Contact', { content_name: biz2 || 'RFQ follow-up' });
         }
       });
@@ -47,7 +47,7 @@ var WHATSAPP_NUMBER = "+201222109339";
       var typeSel = form.querySelector('[name="business_type"]');
       var type = (typeSel && typeSel.selectedOptions && typeSel.selectedOptions.length)
         ? typeSel.selectedOptions[0].text.trim() : '';
-      var biz  = ((form.querySelector('[name="business_name"]') || {}).value || '').trim();
+      var biz  = ((form.querySelector('[name="biz_name"]') || {}).value || '').trim();
       var name = ((form.querySelector('[name="contact_name"]')  || {}).value || '').trim();
 
       var message;
@@ -119,11 +119,11 @@ var WHATSAPP_NUMBER = "+201222109339";
           fbq('track', 'Lead', {
             content_name: (document.getElementById('rfq-products') || {}).value || '',
             content_category: typeTxt,
-            company: ((form.querySelector('[name="business_name"]') || {}).value || '').trim(),
+            company: ((form.querySelector('[name="biz_name"]') || {}).value || '').trim(),
             country: ((form.querySelector('[name="country"]') || {}).value || '').trim(),
             city: ((form.querySelector('[name="city"]') || {}).value || '').trim(),
             quantity: ((form.querySelector('[name="quantity"]') || {}).value || '').trim(),
-            timing: ((form.querySelector('[name="timing"]') || {}).value || '').trim(),
+            timing: ((form.querySelector('[name="timeline"]') || {}).value || '').trim(),
             language: ((form.querySelector('[name="language"]') || {}).value || '').trim()
           });
         }
