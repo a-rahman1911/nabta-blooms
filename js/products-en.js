@@ -298,6 +298,14 @@ function renderProductDetail() {
     orderBtn.style.opacity = '1';
   }
 
+  // WhatsApp fast-lane (mobile bar) — prefilled with the product name
+  const waBtn = document.querySelector('[data-product-wa-link]');
+  if (waBtn) {
+    const num = '+201222109339'.replace(/[^0-9]/g, '');
+    const msg = `Hello, I'm interested in ${product.name} from Nabta Blooms and would like to ask about it and get a quote.`;
+    waBtn.setAttribute('href', `https://wa.me/${num}?text=${encodeURIComponent(msg)}`);
+  }
+
   // Related products: all others in the same line
   const relatedContainer = document.querySelector('[data-products="related"]');
   if (relatedContainer) {

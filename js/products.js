@@ -66,7 +66,7 @@ window.NABTA_PRODUCTS = [
     image: 'images/products/signature_stripe_300_tc_sateen.png',
     images: ['images/products/signature_stripe_300_tc_sateen.png', 'images/products/sig-stripe-300/02.png', 'images/products/sig-stripe-300/03.png', 'images/products/sig-stripe-300/04.png'],
     featured: true,
-    description: 'شراشف ساتان مخططة بكثافة 300 خيط/بوصة² — لمسة كلاسيكية فندقية ذات ملمس ناعم ومظهر مميز مناسب للفنادق العصرية والمنتجعات.',
+    description: 'أطقم سرير ساتان مخططة بكثافة 300 خيط/بوصة² — لمسة كلاسيكية فندقية ذات ملمس ناعم ومظهر مميز مناسب للفنادق العصرية والمنتجعات.',
     specs: [
       { label: 'الخامة', value: 'قطن 100%' },
       { label: 'النسج', value: 'ساتان مخطط (Satin Stripe)' },
@@ -296,6 +296,14 @@ function renderProductDetail() {
   if (orderBtn) {
     orderBtn.setAttribute('href', `twsl-maan.html?product=${encodeURIComponent(product.id)}`);
     orderBtn.style.opacity = '1';
+  }
+
+  // WhatsApp fast-lane (mobile bar) — prefilled with the product name
+  const waBtn = document.querySelector('[data-product-wa-link]');
+  if (waBtn) {
+    const num = '+201222109339'.replace(/[^0-9]/g, '');
+    const msg = `مرحبًا، أنا مهتم بمنتج ${product.name} من Nabta Blooms وأودّ الاستفسار عنه والحصول على عرض سعر.`;
+    waBtn.setAttribute('href', `https://wa.me/${num}?text=${encodeURIComponent(msg)}`);
   }
 
   // Related products: all others in the same line

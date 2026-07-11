@@ -1,10 +1,15 @@
 /* ------------------------------------------------------------------ *
  * RFQ form → Netlify Forms (AJAX)
  * Submits the quote-request form to Netlify via fetch so the in-page
- * success message is preserved and the JS-rendered product checklist
- * is captured. Configure the email notification in the Netlify
- * dashboard:  Site → Forms → Form notifications → Email notification.
+ * success message + WhatsApp handoff are preserved and the JS-rendered
+ * product checklist is captured. Configure the email notification in
+ * the Netlify dashboard: Site → Forms → Form notifications.
  * ------------------------------------------------------------------ */
+
+/* === CONFIG — swap in the real WhatsApp number (digits only, incl. country code) === */
+var WHATSAPP_NUMBER = "+201222109339";
+/* ================================================================================= */
+
 (function () {
   function init() {
     var form = document.getElementById('email-form');
@@ -14,6 +19,40 @@
     var doneEl = wrap.querySelector('.w-form-done');
     var failEl = wrap.querySelector('.w-form-fail');
     var btn    = form.querySelector('[type="submit"]');
+
+    function buildWhatsappHandoff() {
+      var waBtn = wrap.querySelector('#wa-handoff');
+      if (!waBtn) return;
+
+      var lang = (form.querySelector('[name="language"]') || {}).value || 'ar';
+      var typeSel = form.querySelector('[name="business_type"]');
+      var type = (typeSel && typeSel.selectedOptions && typeSel.selectedOptions.length)
+        ? typeSel.selectedOptions[0].text.trim() : '';
+      var biz  = ((form.querySelector('[name="business_name"]') || {}).value || '').trim();
+      var name = ((form.querySelector('[name="contact_name"]')  || {}).value || '').trim();
+
+      var message;
+      if (lang === 'en') {
+        if (biz || name) {
+          message = 'Hello, I am ' + (name || 'a representative') +
+            (biz ? (' from ' + biz) : '') + (type ? (' (' + type + ')') : '') +
+            '. I just submitted a wholesale quote request via the Nabta Blooms website and would like to follow up.';
+        } else {
+          message = 'Hello, I just submitted a wholesale quote request via the Nabta Blooms website and would like to follow up.';
+        }
+      } else {
+        if (biz || name) {
+          message = 'مرحبًا، أنا ' + (name || 'أحد ممثلي') +
+            (biz ? (' من ' + biz) : '') + (type ? (' (' + type + ')') : '') +
+            '. أرسلت للتو طلب عرض سعر للجملة عبر موقع Nabta Blooms وأودّ المتابعة معكم.';
+        } else {
+          message = 'مرحبًا، أرسلت للتو طلب عرض سعر للجملة عبر موقع Nabta Blooms وأودّ المتابعة معكم.';
+        }
+      }
+
+      var num = WHATSAPP_NUMBER.replace(/[^0-9]/g, '');
+      waBtn.setAttribute('href', 'https://wa.me/' + num + '?text=' + encodeURIComponent(message));
+    }
 
     // Roll the (JS-rendered) products checklist into one readable field.
     function summarizeProducts() {
@@ -53,6 +92,7 @@
         body: params.toString()
       }).then(function (res) {
         if (!res.ok) throw new Error('HTTP ' + res.status);
+        buildWhatsappHandoff();
         form.style.display = 'none';
         if (doneEl) doneEl.style.display = 'block';
       }).catch(function (err) {
