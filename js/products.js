@@ -304,6 +304,23 @@ function renderProductDetail() {
     const num = '+201222109339'.replace(/[^0-9]/g, '');
     const msg = `مرحبًا، أنا مهتم بمنتج ${product.name} من Nabta Blooms وأودّ الاستفسار عنه والحصول على عرض سعر.`;
     waBtn.setAttribute('href', `https://wa.me/${num}?text=${encodeURIComponent(msg)}`);
+    waBtn.dataset.waName = product.name;
+    if (!waBtn.dataset.fbBound) {
+      waBtn.dataset.fbBound = '1';
+      waBtn.addEventListener('click', function () {
+        if (typeof fbq === 'function') fbq('track', 'Contact', { content_name: waBtn.dataset.waName || '' });
+      });
+    }
+  }
+
+  // Meta Pixel — viewing a product page.
+  if (typeof fbq === 'function') {
+    fbq('track', 'ViewContent', {
+      content_name: product.name,
+      content_category: product.line || '',
+      content_ids: [product.id],
+      content_type: 'product'
+    });
   }
 
   // Related products: all others in the same line

@@ -20,6 +20,25 @@ var WHATSAPP_NUMBER = "+201222109339";
     var failEl = wrap.querySelector('.w-form-fail');
     var btn    = form.querySelector('[type="submit"]');
 
+    // Meta Pixel — opening the RFQ form page.
+    if (typeof fbq === 'function') {
+      fbq('track', 'InitiateCheckout', {
+        content_category: 'Wholesale RFQ',
+        language: (form.querySelector('[name="language"]') || {}).value || ''
+      });
+    }
+
+    // Meta Pixel — Contact when the in-page WhatsApp handoff is clicked.
+    var handoffBtn = wrap.querySelector('#wa-handoff');
+    if (handoffBtn) {
+      handoffBtn.addEventListener('click', function () {
+        if (typeof fbq === 'function') {
+          var biz2 = ((form.querySelector('[name="business_name"]') || {}).value || '').trim();
+          fbq('track', 'Contact', { content_name: biz2 || 'RFQ follow-up' });
+        }
+      });
+    }
+
     function buildWhatsappHandoff() {
       var waBtn = wrap.querySelector('#wa-handoff');
       if (!waBtn) return;
@@ -92,9 +111,32 @@ var WHATSAPP_NUMBER = "+201222109339";
         body: params.toString()
       }).then(function (res) {
         if (!res.ok) throw new Error('HTTP ' + res.status);
+        // Meta Pixel — successful RFQ submission with as many params as possible.
+        if (typeof fbq === 'function') {
+          var typeSel2 = form.querySelector('[name="business_type"]');
+          var typeTxt = (typeSel2 && typeSel2.selectedOptions && typeSel2.selectedOptions.length)
+            ? typeSel2.selectedOptions[0].text.trim() : '';
+          fbq('track', 'Lead', {
+            content_name: (document.getElementById('rfq-products') || {}).value || '',
+            content_category: typeTxt,
+            company: ((form.querySelector('[name="business_name"]') || {}).value || '').trim(),
+            country: ((form.querySelector('[name="country"]') || {}).value || '').trim(),
+            city: ((form.querySelector('[name="city"]') || {}).value || '').trim(),
+            quantity: ((form.querySelector('[name="quantity"]') || {}).value || '').trim(),
+            timing: ((form.querySelector('[name="timing"]') || {}).value || '').trim(),
+            language: ((form.querySelector('[name="language"]') || {}).value || '').trim()
+          });
+        }
         buildWhatsappHandoff();
         form.style.display = 'none';
         if (doneEl) doneEl.style.display = 'block';
+        // Bring the thank-you message into view (esp. on mobile).
+        if (doneEl && typeof doneEl.getBoundingClientRect === 'function') {
+          var y = doneEl.getBoundingClientRect().top + window.pageYOffset - 90;
+          window.scrollTo({ top: Math.max(0, y), left: 0, behavior: 'smooth' });
+        } else {
+          window.scrollTo({ top: 0, left: 0, behavior: 'smooth' });
+        }
       }).catch(function (err) {
         console.error('[RFQ] submission failed:', err,
           '\nThis is expected unless the page is served from the live Netlify site.');
